@@ -18,15 +18,13 @@
 
 参数：
 
-* `platform`: 请求的第三方登陆平台；
-    * 例如：`TW` | `WB` | `FB` | ...
 * `status`: 一段附加的字符串，在最终的回调时将会把这一段内容传递回来（用于做盗链的校验）；
 
 #### 2. 回调的地址
 
-`https://webxoss.com/callback` (?)
+`https://webxoss.com/`
 
-在登陆结束后，将要返回到的webxoss页面
+在登陆结束后，直接返回webxoss页面，并且在链接中附带登录的参数
 
 方法：REDIRECT
 
@@ -35,7 +33,7 @@
 * `token`: 登陆后的token内容
 * `access_time`: 该token的有效期 // 有效时间以秒为单位计算
 
-例：在登陆完毕了之后，将会帮用户回调至`https://webxoss.com/callback?token=abcdefg&access_time=7200`
+例：在登陆完毕了之后，将会帮用户回调至`http://webxoss.com/?token=abcdefg&access_time=7200`
 
 #### 3. 更新Token时间
 
