@@ -1,5 +1,3 @@
-# Doc
-
 ## Web API
 
 * API命名规范： `https://auth.webxoss.com/{SERVICE}/{ACTION}/{VERSION_NUMBER}`
@@ -62,7 +60,7 @@
 
 错误情况：
 
-* `result=-1`, Wrong Token
+* `result = -1`, Wrong Token
 
 ### 信息类API
 
