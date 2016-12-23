@@ -2,17 +2,17 @@
 
 ## Web API
 
-* API命名规范： `https://auth.webxoss.com/{VERSION_NUMBER}/{SERVICE}/{ACTION}`
-    * `VERSION_NUMBER` 版本号，例：`v1`
+* API命名规范： `https://auth.webxoss.com/{SERVICE}/{ACTION}/{VERSION_NUMBER}`
     * `SERVICE` 服务名称，例：`accounts`
     * `ACTION` 请求的方法，例：`login`
-    * API示例：`https://auth.webxoss.com/v1/accounts/login`
+    * `VERSION_NUMBER` 版本号，例：`v1`
+    * API示例：`https://auth.webxoss.com/accounts/login/v1`
 
 ### 账户类API
 
 #### 1. 跳转到的登陆界面
 
-`https://auth.webxoss.com/v1/token/login`
+`https://auth.webxoss.com/accounts/login/v1`
 
 方法：REDIRECT
 
@@ -32,12 +32,13 @@
 
 * `token`: 登陆后的token内容
 * `access_time`: 该token的有效期 // 有效时间以秒为单位计算
+* `state`: 之前传入的状态内容，用于校验使用
 
-例：在登陆完毕了之后，将会帮用户回调至`http://webxoss.com/?token=abcdefg&access_time=7200`
+例：在登陆完毕了之后，将会帮用户回调至`http://webxoss.com/?token=abcdefg&access_time=7200&state=webxoss`
 
 #### 3. 更新Token时间
 
-`https://auth.webxoss.com/v1/token/refresh`
+`https://auth.webxoss.com/accounts/refresh/v1`
 
 注：更新Token后旧的Token将会无法使用。
 
@@ -51,10 +52,17 @@
 
 ```
 {
-    token: 'abcdefg',
-    access_time: '7200'
+    result: 0,
+    data: {
+        token: 'abcdefg',
+        access_time: '7200'
+    }
 }
 ```
+
+错误情况：
+
+* `result=-1`, Wrong Token
 
 ### 信息类API
 
