@@ -10,7 +10,7 @@
 
 #### 1. 跳转到的登陆界面
 
-`https://auth.webxoss.com/accounts/login/v1`
+`http://auth.webxoss.com/accounts/login/v1`
 
 方法：REDIRECT
 
@@ -20,7 +20,7 @@
 
 #### 2. 回调的地址
 
-`https://webxoss.com/`
+`http://webxoss.com/`
 
 在登陆结束后，直接返回webxoss页面，并且在链接中附带登录的参数
 
@@ -36,7 +36,7 @@
 
 #### 3. 更新Token时间
 
-`https://auth.webxoss.com/accounts/refresh/v1`
+`http://auth.webxoss.com/accounts/refresh/v1`
 
 注：更新Token后旧的Token将会无法使用。
 
@@ -64,14 +64,53 @@
 
 ### 信息类API
 
-#### 1. 获取用户的配置情报
+#### 1. 上传用户的配置信息
 
-`https://auth.webxoss.com/v1/userinfo/configs`
+`http://auth.webxoss.com/userinfo/configs/v1`
+
+方法：POST
+
+参数：
+
+* `token`: 用户的token
+* `config`: 用户的配置信息，这里一定要保证是json的字符串
+
+返回：
+
+错误情况：
+
+* `result = -1`, Wrong Token
+* `result = -2`, Config is not a json object
+
+#### 2. 获取用户的配置信息
+
+`http://auth.webxoss.com/userinfo/configs/v1`
+
+方法：GET
+
+参数：
+
+* `token`: 用户的token
+
+返回：
+
+```
+{
+    result: 0,
+    data: {
+    其中为传入保存着的设置内容
+    }
+}
+```
+
+错误情况：
+
+* `result = -1`, Wrong Token
 
 #### 2. 获取用户的卡组内容
 
-`https://auth.webxoss.com/v1/userinfo/decks`
+`http://auth.webxoss.com/v1/userinfo/decks`
 
 #### 3. 获取用户保存的录像（预定中）
 
-`https://auth.webxoss.com/v1/userinfo/replays`
+`http://auth.webxoss.com/v1/userinfo/replays`
