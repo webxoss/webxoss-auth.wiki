@@ -80,7 +80,7 @@
 错误情况：
 
 * `result = -1`, Wrong Token
-* `result = -2`, Config is not a json object
+* `result = -2`, Not Object, 配置信息不是json对象
 
 #### 2. 获取用户的配置信息
 
@@ -107,10 +107,90 @@
 
 * `result = -1`, Wrong Token
 
-#### 2. 获取用户的卡组内容
+#### 3. 获取用户的卡组名称列表
 
-`http://auth.webxoss.com/v1/userinfo/decks`
+`http://auth.webxoss.com/userinfo/decks/list/v1`
 
-#### 3. 获取用户保存的录像（预定中）
+方法：GET
+
+参数：
+
+* `token`: 用户的token
+
+返回：
+
+```
+{
+    result: 0,
+    data: [
+        '真游月五',
+        '小玉'
+    ]
+}
+```
+
+错误情况：
+
+* `result = -1`, Wrong Token
+
+#### 4. 获取用户的指定卡组的内容
+
+`http://auth.webxoss.com/userinfo/decks/v1`
+
+方法：GET
+
+参数：
+
+* `token`: 用户的token
+* `name`: 查询卡组的名称
+
+返回：
+
+```
+{
+    result: 0,
+    data: {
+        name: "小玉卡组",
+        main_deck: [123,34,1,1,1,1],
+        lrig_deck: [404,10,5]
+    }
+}
+```
+
+错误情况：
+
+* `result = -1`, Wrong Token
+* `result = -3`, Not Found, 没有找到该卡组名称
+
+#### 5. 更新用户的指定卡组的内容
+
+`http://auth.webxoss.com/userinfo/decks/v1`
+
+方法：POST
+
+参数：
+
+* `token`: 用户的token
+* `name`: 卡组的名称
+* `main_deck`(str): 主卡组的内容
+* `lrig_deck`(str): 分身卡组的内容
+    * 主卡组与分身卡组张数没有限制
+    * 格式为`[卡片编号1,卡片编号2]`，用半角逗号分开
+        * 如：`[1263,1262,1261,1310,1259,1266,1668,1668,1311,1491]`
+
+返回：
+
+```
+{
+    result: 0,
+}
+```
+
+错误情况：
+
+* `result = -1`, Wrong Token
+* `result = -2`, Not Object, 参数中不是字符串对象
+
+#### x. 获取用户保存的录像（预定中）
 
 `http://auth.webxoss.com/v1/userinfo/replays`
